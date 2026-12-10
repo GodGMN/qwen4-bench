@@ -19,6 +19,12 @@ watch = ["server/**", "packages/**", "package.json", "package-lock.json"]
 DATABASE_URL = "${databases.postgres.url}"
 PORT = "4000"
 
+# Regenerates the demo data so dates stay relative to today (server/scripts/reseed.mjs).
+[apps.backend.tasks.reseed]
+command = "cd /app && node server/scripts/reseed.mjs"
+frequency = "15 4 * * *"
+timeout = 600
+
 [databases.postgres]
 type = "postgresql"
 image = "postgres:16-alpine"

@@ -4,7 +4,8 @@
 > The model ran on [Tintero](https://github.com/GodGMN/tintero) with the IQ3_XXS quant, on an
 > RTX 4070 (12 GB) with 32 GB of RAM. One prompt ([`PROMPT.md`](PROMPT.md)), no follow-ups,
 > 41 min 29 s from start to finish. The only later changes are the Coolify deploy setup
-> (`coolify.toml`, the nginx `/api` block, migrations at container start).
+> (`coolify.toml`, the nginx `/api` block, migrations at container start) and a daily task
+> that regenerates the demo data so its dates stay current (`server/scripts/reseed.mjs`).
 >
 > Live demo: **https://qwen4-bench.gimeno.dev**
 

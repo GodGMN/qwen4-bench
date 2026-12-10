@@ -19,6 +19,7 @@ RUN npm install --omit=dev -w packages/shared -w server
 COPY packages/shared packages/shared
 COPY --from=build /app/server/dist ./server/dist
 COPY server/migrations server/migrations
+COPY server/scripts server/scripts
 USER node
 EXPOSE 4000
 CMD ["sh", "-c", "node server/dist/db/migrate.js && node server/dist/db/seed.js && exec node server/dist/index.js"]
