@@ -1,5 +1,13 @@
 # ChurnPulse — Customer Churn Intelligence
 
+> **Built by Qwen 4 35B running locally, in one shot.**
+> The model ran on [Tintero](https://github.com/GodGMN/tintero) with the IQ3_XXS quant, on an
+> RTX 4070 (12 GB) with 32 GB of RAM. One prompt ([`PROMPT.md`](PROMPT.md)), no follow-ups,
+> 41 min 29 s from start to finish. The only later changes are the Coolify deploy setup
+> (`coolify.toml`, the nginx `/api` block, migrations at container start).
+>
+> Live demo: **https://qwen4-bench.gimeno.dev**
+
 A production-quality customer churn management platform for a SaaS company: live analytics
 dashboard, customer management, drill-down customer pages, and a rule-based churn-risk
 scoring engine — all computed from real PostgreSQL records.
@@ -128,3 +136,9 @@ Copy `.env.example` if you need non-default values:
 DATABASE_URL=postgres://churn:churn@localhost:5432/churn
 PORT=4000
 ```
+
+---
+
+If a 35B model on a 12 GB gaming card can ship this in 41 minutes, imagine what we could build
+together. I'm Sergio Gimeno, and I build things like this (and Tintero, which ran it) at
+**[gimeno.dev](https://gimeno.dev)**.
