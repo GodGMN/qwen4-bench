@@ -1,0 +1,24 @@
+project = "qwen4-bench"
+domain  = "qwen4-bench.gimeno.dev"
+
+[apps.frontend]
+dockerfile = "client/Dockerfile"
+port = 80
+health = "/"
+watch = ["client/**", "packages/**", "package.json", "package-lock.json"]
+
+[apps.backend]
+dockerfile = "server/Dockerfile"
+port = 4000
+path = "/api"
+strip_prefix = false
+health = "/api/health"
+watch = ["server/**", "packages/**", "package.json", "package-lock.json"]
+
+[apps.backend.env]
+DATABASE_URL = "${databases.postgres.url}"
+PORT = "4000"
+
+[databases.postgres]
+type = "postgresql"
+image = "postgres:16-alpine"

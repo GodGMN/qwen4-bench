@@ -1,0 +1,28 @@
+{
+  "name": "churn-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Customer churn management platform for a SaaS company",
+  "workspaces": [
+    "packages/*",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run -w server migrate",
+    "db:seed": "npm run -w server seed",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run -w server dev\" \"npm run -w client dev\"",
+    "build": "npm run -w server build && npm run -w client build",
+    "start": "npm run -w server start",
+    "test": "npm run -w server test",
+    "setup": "docker compose up -d postgres && npm run db:migrate && npm run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=23.6"
+  }
+}
